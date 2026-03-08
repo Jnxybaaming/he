@@ -1,0 +1,111 @@
+import requests
+import random
+import time
+
+WEBHOOK = "https://discord.com/api/webhooks/1479887189889388621/n-AR50-ZE7YnJ194GwxAkQZ6pM55oCWfdfL5MnYrdGuD_e3LjkzvoFsBheWcnLFzyeNE
+
+def wiki_image(name):
+    formatted = name.replace(" ", "_")
+    return f"https://steal-a-brainrot.wiki/images/{formatted}.png"
+
+brainrots = [
+
+{"name":"Dragon Gingerini","money":"300M/s","rarity":"Secret"},
+{"name":"Cooki and Milki","money":"160M/s","rarity":"Secret"},
+{"name":"Reinito Sleighito","money":"120M/s","rarity":"Secret"},
+{"name":"La Casa Boo","money":"100M/s","rarity":"Secret"},
+{"name":"Dragon Cannelloni","money":"250M/s","rarity":"Secret"},
+{"name":"La Ginger Sekolah","money":"70M/s","rarity":"secreat"},
+{"name":"Festive 67","money":"60M/s","rarity":"secreat"},
+{"name":"Spaghetti Tualetti","money":"60M/s","rarity":"Secret"},
+{"name":"Garama and Madundung","money":"50M/s","rarity":"Secret"},
+{"name":"Jolly Jolly Sahur","money":"45M/s","rarity":"Secreat"},
+{"name":"Ketchuru and Masturu","money":"42.5M/s","rarity":"Secret"},
+{"name":"Orcaledon","money":"40M/s","rarity":"secreat"},
+{"name":"Gingerat Gerat","money":"70M/s","rarity":"Legendary"},
+{"name":"La Supreme Combinasion","money":"150M/s","rarity":"Secret"},
+{"name":"Los Bros","money":"35M/s","rarity":"secreat"},
+{"name":"Ketupat Kepat","money":"120M/s","rarity":"Secret"},
+{"name":"Tralaledon","money":"30M/s","rarity":"secreat"},
+{"name":"Los Hotspotsitos","money":"20M/s","rarity":"Rare"},
+{"name":"Los Combinasionas","money":"15M/s","rarity":"Rare"},
+{"name":"Karkerkar Combinasion","money":"18M/s","rarity":"Rare"},
+{"name":"Nuclearo Dinosauro","money":"15M/s","rarity":"Rare"},
+{"name":"Noo My Hotspot","money":"5M/s","rarity":"Common"},
+{"name":"La Grande Combinassion","money":"10M/s","rarity":"secreat"},
+{"name":"Los Nooo My Hotspotsitos","money":"5.5M/s","rarity":"secreat"},
+{"name":"Chicleteira Bicicleteira","money":"3.5M/s","rarity":"secreat"},
+{"name":"Esok Sekolah","money":"8M/s","rarity":"secreat"},
+{"name":"Pot Hotspot","money":"12M/s","rarity":"secreat"},
+{"name":"La secreat","money":"125M/s","rarity":"Secret"},
+{"name":"Tictac sahur","money":"37.5M/s","rarity":"Secret"},
+{"name":"burgyuro and fryuro","money":"150M/s","rarity":"Secret"},
+{"name":"chill puppy","money":"8M/s","rarity":"secreat"},
+{"name":"spinny hammy","money":"7M/s","rarity":"secreat"},
+{"name":"Los mobilies","money":"18M/s","rarity":"secreat"},
+{"name":"chillin chilli","money":"90M/s","rarity":"secreat"},
+{"name":"popcuru and fizzru","money":"180M/s","rarity":"Secret"},
+{"name":"evildon","money":"22M/s","rarity":"Rare"},
+{"name":"los candys","money":"195.5M/s","rarity":"Secret"},
+{"name":"tang tang keletang","money":"33.5M/s","rarity":"Secret"},
+{"name":"los 67","money":"7.5M/s","rarity":"Common"},
+{"name":"dragon cannaloni","money":"250M/s","rarity":"Secret"},
+{"name":"hydra dragon cannaloni","money":"320M/s","rarity":"Secret"},
+{"name":"garrama and madung dung","money":"50M/s","rarity":"Secret"}
+
+]
+
+next_multi = time.time() + random.randint(10,30)
+
+while True:
+
+    now = time.time()
+
+    # MULTI SPAWN EVENT
+    if now >= next_multi:
+
+        picks = random.sample(brainrots, random.randint(3,6))
+
+        description = ""
+
+        for b in picks:
+            description += f"🧠 **{b['name']}**\n💰 {b['money']} | ⭐ {b['rarity']}\n\n"
+
+        embed = {
+            "username":"Brainrot Notifier",
+            "embeds":[
+                {
+                    "title":"🔥Multiple Brainrots Found!",
+                    "description":description,
+                    "color":65280
+                }
+            ]
+        }
+
+        requests.post(WEBHOOK,json=embed)
+
+        next_multi = time.time() + random.randint(10,30)
+
+    else:
+
+        brainrot = random.choice(brainrots)
+
+        embed = {
+            "username":"Brainrot Notifier",
+            "embeds":[
+                {
+                    "title":f"🧠 {brainrot['name']}",
+                    "thumbnail":{"url": wiki_image(brainrot["name"])},
+                    "color":65280,
+                    "fields":[
+                        {"name":"💰 Money / Sec","value":brainrot["money"],"inline":True},
+                        {"name":"⭐ Rarity","value":brainrot["rarity"],"inline":True}
+                    ],
+                    "footer":{"text":"VoidzAutoJoinerr"}
+                }
+            ]
+        }
+
+        requests.post(WEBHOOK,json=embed)
+
+    time.sleep(5)
